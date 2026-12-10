@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>Spliffyx Community Ultimate</title>
+<title>Spliffy Community Mega Ultimate</title><meta name="description" content="Spliffy Community Mega Ultimate — панель управления клубом, правила, участники, события и администрация.">
 <style>
 :root{--bg:#090909;--panel:#121212;--panel2:#181818;--gold:#d8b15c;--gold2:#f0d58b;--muted:#9a9589;--line:#2b261b;--text:#f4f0e7;--red:#d66b6b;--green:#73c49a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#302515 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
@@ -38,26 +38,75 @@ main{padding:26px 30px;max-width:1600px;width:100%;margin:auto}.top{display:flex
 <button data-page="settings"><span class="ico">⚙</span>Настройки</button></nav>
 </aside>
 <main><header class="top"><div><div class="eyebrow">ПАНЕЛЬ СООБЩЕСТВА</div><h1 id="pageTitle">Главная</h1></div><div class="user">♙ Гость · демо-режим</div></header>
-<section class="section active" id="home"><div class="hero"><div class="eyebrow">WELCOME TO THE NEXT LEVEL</div><h2>Spliffyx Community Ultimate</h2><p>Единое пространство клуба: заявки, участники, администрация, правила, события и управление сообществом — в одном интерфейсе.</p><button class="btn" onclick="showPage('applications')">Правила анкет →</button></div>
-<div class="grid"><div class="stat"><span>Участники</span><strong id="statMembers">0</strong></div><div class="stat"><span>Заявки</span><strong id="statApps">0</strong></div><div class="stat"><span>Жалобы</span><strong id="statComplaints">0</strong></div><div class="stat"><span>Предложения</span><strong id="statIdeas">0</strong></div></div>
+<section class="section active" id="home"><div class="hero"><div class="eyebrow">MEGA ULTIMATE · EDITION 2026</div><h2>Spliffy Community Mega Ultimate</h2><p>Единое пространство клуба: правила, участники, администрация, события, задачи и инструменты управления сообществом — в одном интерфейсе.</p><button class="btn" onclick="showPage('applications')">Правила анкет →</button></div>
+<div class="grid"><div class="stat"><span>Участники</span><strong id="statMembers">0</strong></div><div class="stat"><span>Мероприятия</span><strong id="statEvents">0</strong></div><div class="stat"><span>Жалобы</span><strong id="statComplaints">0</strong></div><div class="stat"><span>Предложения</span><strong id="statIdeas">0</strong></div></div>
 <div class="sectionhead"><h2>Быстрые действия</h2></div><div class="cards"><div class="card"><h3>✉ Правила анкет</h3><p class="muted">Изучи порядок заполнения и требования к заявкам.</p><button class="btn secondary" onclick="showPage('applications')">Открыть</button></div><div class="card"><h3>⚑ Жалобы и обращения</h3><p class="muted">Сообщи о проблеме или предложи улучшение.</p><button class="btn secondary" onclick="showPage('complaints')">Открыть</button></div></div>
 <div class="notice">Демо-версия: данные сохраняются в этом браузере. Для общей работы на разных устройствах подключите Supabase и серверную проверку Telegram Login.</div></section>
 
 <section class="section" id="rules"><div class="sectionhead"><h2>Правила сообщества</h2></div><div id="rulesList"></div><div class="card"><h3>Статусы обращений</h3><span class="tag">Ожидает</span><span class="tag">На проверке</span><span class="tag">Требует исправления</span><span class="tag">Одобрено</span><span class="tag">Отклонено</span><span class="tag">Закрыто</span><p class="muted">Администрация должна по возможности указывать причину возврата или отклонения обращения.</p></div></section>
 <section class="section" id="members"><div class="sectionhead"><h2>Участники</h2><button class="btn" onclick="openForm('memberForm')">+ Добавить</button></div><div id="memberForm" class="card" hidden><div class="formgrid"><div class="field"><label>Имя / ник</label><input id="memberName"></div><div class="field"><label>Звание</label><select id="memberRole"><option>Участник</option><option>Младший модер</option><option>Старший модер</option><option>Младший админ</option><option>Старший админ</option><option>Вице-президент</option><option>Президент</option></select></div></div><div class="actions"><button class="btn" onclick="addMember()">Сохранить</button><button class="btn secondary" onclick="closeForm('memberForm')">Отмена</button></div></div><div id="membersList"></div></section>
-<section class="section" id="applications"><div class="sectionhead"><h2>Заявки и анкеты</h2></div>
-<div class="card"><h3>Правила заполнения</h3><ol>
-<li>Указывай правильный никнейм и выбирай нужную категорию.</li><li>Заполняй все обязательные поля и отвечай самостоятельно.</li><li>Пиши подробно, грамотно и по существу.</li><li>Указывай реальный опыт и не преувеличивай достижения.</li><li>Не копируй чужие анкеты и не отправляй дубликаты.</li><li>Перед отправкой проверь ответы и дождись решения администрации.</li><li>Не требуй немедленного рассмотрения и не дави на проверяющих.</li><li>Если форму вернули, исправь замечания и отправь её повторно.</li>
-</ol><div class="notice">Анкета может быть возвращена на исправление, если ответы неполные, неясные или не соответствуют выбранной категории.</div></div><div class="card"><div class="formgrid"><div class="field"><label>Имя / ник</label><input id="appName" placeholder="Твой ник"></div><div class="field"><label>Тип заявки</label><select id="appType"><option>Вступление в клуб</option><option>Младший модер</option><option>Старший модер</option><option>Младший админ</option><option>Старший админ</option><option>Вице-президент</option></select></div><div class="field full"><label>Почему хочешь получить роль / вступить?</label><textarea id="appText" placeholder="Расскажи о себе и своём опыте..."></textarea></div></div><div class="actions"><button class="btn" onclick="submitItem('applications','appName','appType','appText')">Отправить заявку</button></div></div><div id="applicationsList"></div></section>
+<section class="section" id="applications"><div class="sectionhead"><h2>Правила заполнения анкет и заявок</h2></div>
+<div class="card"><h3>Основные правила</h3><ol>
+<li>Перед заполнением внимательно прочитай все вопросы и требования выбранной анкеты.</li>
+<li>Указывай свой актуальный никнейм без ошибок.</li>
+<li>Отвечай на каждый вопрос отдельно и по существу.</li>
+<li>Пиши своими словами, не копируй чужие ответы и готовые анкеты.</li>
+<li>Не указывай выдуманный опыт, достижения или обязанности.</li>
+<li>Пиши грамотно, понятно и уважительно; избегай флуда и шуток вместо ответов.</li>
+<li>Если вопрос непонятен, уточни его у ответственного администратора до подачи.</li>
+<li>Перед отправкой перечитай ответы и проверь, что ничего не пропущено.</li>
+</ol></div>
+<div class="card"><h3>Как правильно заполнить анкету на должность</h3><ol>
+<li>Укажи никнейм и должность, на которую претендуешь.</li>
+<li>Кратко расскажи о себе и своей активности в клубе.</li>
+<li>Опиши свой реальный опыт, если он есть. Если опыта нет — честно напиши об этом.</li>
+<li>Объясни, почему хочешь получить должность и чем сможешь помочь клубу.</li>
+<li>Расскажи, как будешь действовать в спорных ситуациях и при нарушениях правил.</li>
+<li>Укажи, сколько времени готов уделять обязанностям, не обещая невозможного.</li>
+<li>Подтверди, что ознакомился с правилами и понимаешь ответственность должности.</li>
+</ol></div>
+<div class="card"><h3>Что происходит после подачи</h3><ol>
+<li>Ответственные лица проверяют полноту и содержание ответов.</li>
+<li>При необходимости могут задать уточняющие вопросы.</li>
+<li>Анкету могут одобрить, отклонить или вернуть на исправление.</li>
+<li>Ожидай решения спокойно и не отправляй одну и ту же анкету повторно без просьбы.</li>
+</ol></div>
+<div class="card"><h3>Если анкету вернули или отказали</h3><ol>
+<li>Внимательно прочитай причину возврата или отказа.</li>
+<li>Если анкету вернули, исправь именно те пункты, которые указала администрация.</li>
+<li>Если отказали, не спорь и не оказывай давление на проверяющих.</li>
+<li>При необходимости попроси вежливо пояснить, какие требования нужно улучшить.</li>
+<li>Повторную подачу делай только после исправления недостатков и с учётом установленных клубом сроков.</li>
+<li>Отказ не означает, что нельзя попробовать снова в будущем.</li>
+</ol><div class="notice">Важно: решение принимается по содержанию анкеты, активности, соблюдению правил и потребностям клуба. Не гарантируй себе должность заранее.</div></div>
+</section>
 <section class="section" id="complaints"><div class="sectionhead"><h2>Жалобы и обращения</h2></div>
 <div class="card"><h3>Правила подачи жалоб</h3><ol>
 <li>Укажи свой никнейм и никнейм участника, на которого подаётся жалоба.</li><li>Опиши конкретную ситуацию и дату, если она известна.</li><li>Приложи доказательства, если они имеются.</li><li>Не искажай обстоятельства и не редактируй доказательства с целью изменить их смысл.</li><li>Не используй оскорбления, угрозы и личную неприязнь как основание.</li><li>Не публикуй личные данные других участников.</li><li>Не отправляй повторные жалобы по одному и тому же вопросу без новых сведений.</li><li>Дождись ответа администрации; при несогласии воспользуйся апелляцией.</li>
 </ol></div><div class="card"><div class="formgrid"><div class="field"><label>От кого</label><input id="complName" placeholder="Твой ник"></div><div class="field"><label>Категория</label><select id="complType"><option>Жалоба на участника</option><option>Жалоба на модератора</option><option>Вопрос администрации</option><option>Другое</option></select></div><div class="field full"><label>Описание обращения</label><textarea id="complText"></textarea></div></div><button class="btn" onclick="submitItem('complaints','complName','complType','complText')">Отправить</button></div><div id="complaintsList"></div></section>
-<section class="section" id="appeals"><div class="sectionhead"><h2>Апелляции</h2></div>
-<div class="card"><h3>Правила подачи апелляции</h3><ol>
-<li>Апелляция подаётся, если ты не согласен с решением администрации.</li><li>Укажи свой никнейм и решение, которое хочешь обжаловать.</li><li>Объясни причину несогласия спокойно и по существу.</li><li>Приведи аргументы и приложи новые доказательства, если они есть.</li><li>Не скрывай важные обстоятельства и не оскорбляй проверяющих.</li><li>Не отправляй одинаковые апелляции многократно.</li><li>Не пытайся обходить действующее решение до завершения рассмотрения.</li><li>Повторная апелляция возможна при появлении новых обстоятельств или доказательств.</li>
+<section class="section" id="appeals"><div class="sectionhead"><h2>Правила апелляций</h2></div>
+<div class="card"><h3>Когда можно подать апелляцию</h3><ol>
+<li>Если ты считаешь, что решение администрации принято по ошибке.</li>
+<li>Если при рассмотрении ситуации не учли важные обстоятельства.</li>
+<li>Если появились новые факты или доказательства, которые могут повлиять на решение.</li>
+<li>Апелляция не предназначена для оскорблений, угроз или давления на администрацию.</li>
 </ol></div>
-<div class="card"><div class="formgrid"><div class="field"><label>Ваш никнейм</label><input id="appealName" placeholder="Твой ник"></div><div class="field"><label>Какое решение обжалуешь?</label><input id="appealDecision" placeholder="Например: мут на 1 день"></div><div class="field full"><label>Причина несогласия и объяснение ситуации</label><textarea id="appealText" placeholder="Опиши ситуацию и приведи аргументы..."></textarea></div><div class="field full"><label>Дополнительные доказательства (ссылки или описание)</label><textarea id="appealEvidence" placeholder="Если доказательств нет, оставь поле пустым."></textarea></div></div><button class="btn" onclick="submitAppeal()">Отправить апелляцию</button></div><div id="appealsList"></div>
+<div class="card"><h3>Как подготовить апелляцию</h3><ol>
+<li>Укажи свой никнейм и решение, с которым не согласен.</li>
+<li>Кратко и спокойно опиши ситуацию.</li>
+<li>Объясни, с какой частью решения ты не согласен и почему.</li>
+<li>Приведи конкретные аргументы и новые доказательства, если они есть.</li>
+<li>Не искажай факты и не скрывай важные обстоятельства.</li>
+<li>Проверь текст на понятность и уважительный тон перед подачей.</li>
+</ol></div>
+<div class="card"><h3>Что делать после рассмотрения</h3><ol>
+<li>Дождись ответа ответственной администрации.</li>
+<li>Если апелляцию удовлетворили, следуй разъяснённому решению.</li>
+<li>Если отказали, ознакомься с причиной отказа.</li>
+<li>Не отправляй одинаковые обращения многократно.</li>
+<li>Повторное рассмотрение уместно, если появились новые обстоятельства или доказательства.</li>
+<li>До пересмотра решения соблюдай действующие правила клуба.</li>
+</ol><div class="notice">Апелляция рассматривается по фактам и доказательствам, а не по количеству повторных обращений или эмоциональности текста.</div></div>
 </section>
 <section class="section" id="ideas"><div class="sectionhead"><h2>Предложения</h2></div>
 <div class="card"><h3>Правила подачи предложений</h3><ol>
@@ -74,29 +123,27 @@ main{padding:26px 30px;max-width:1600px;width:100%;margin:auto}.top{display:flex
 <div class="footer">SPLIFFYX COMMUNITY ULTIMATE · PREMIUM BLACK & GOLD · DEMO BUILD</div>
 </main></div>
 <script>
-const keys=['members','applications','complaints','appeals','ideas','news','events','votes','tasks','moderation'];
+const keys=['members','complaints','ideas','news','events','votes','tasks','moderation'];
 let db={}; keys.forEach(k=>db[k]=JSON.parse(localStorage.getItem('scu_'+k)||'[]'));
 function save(){keys.forEach(k=>localStorage.setItem('scu_'+k,JSON.stringify(db[k])));renderAll()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const titles={home:'Главная',rules:'Правила',members:'Участники',applications:'Заявки и анкеты',complaints:'Жалобы и обращения',appeals:'Апелляции',ideas:'Предложения',news:'Новости',events:'Мероприятия',votes:'Голосования',tasks:'Задачи',staff:'Состав администрации',moderation:'Модерация',analytics:'Аналитика',settings:'Настройки'};
+const titles={home:'Главная',rules:'Правила',members:'Участники',applications:'Правила анкет',complaints:'Жалобы и обращения',appeals:'Правила апелляций',ideas:'Предложения',news:'Новости',events:'Мероприятия',votes:'Голосования',tasks:'Задачи',staff:'Состав администрации',moderation:'Модерация',analytics:'Аналитика',settings:'Настройки'};
 function showPage(p){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('pageTitle').textContent=titles[p]||p;window.scrollTo(0,0)}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
 function openForm(id){document.getElementById(id).hidden=false}function closeForm(id){document.getElementById(id).hidden=true}
 function addMember(){let name=memberName.value.trim();if(!name)return alert('Укажи имя');db.members.push({name,role:memberRole.value,date:new Date().toLocaleDateString()});memberName.value='';closeForm('memberForm');save()}
 function submitItem(kind,nameId,typeId,textId){let name=document.getElementById(nameId).value.trim(),desc=document.getElementById(textId).value.trim();if(!name||!desc)return alert('Заполни имя и описание');let type=typeId?document.getElementById(typeId).value:'Идея';db[kind].unshift({name,type,desc,status:'На рассмотрении',date:new Date().toLocaleString()});document.getElementById(nameId).value='';document.getElementById(textId).value='';save();alert('Отправлено в демо-режиме')}
-function submitAppeal(){let name=appealName.value.trim(),decision=appealDecision.value.trim(),desc=appealText.value.trim(),evidence=appealEvidence.value.trim();if(!name||!decision||!desc)return alert('Заполни никнейм, обжалуемое решение и объяснение');db.appeals.unshift({name,type:'Апелляция: '+decision,desc:desc+(evidence?'\\nДоказательства: '+evidence:''),status:'На рассмотрении',date:new Date().toLocaleString()});appealName.value='';appealDecision.value='';appealText.value='';appealEvidence.value='';save();alert('Апелляция отправлена в демо-режиме')}
 function addNews(){let title=prompt('Заголовок новости');if(!title)return;let text=prompt('Текст новости')||'';db.news.unshift({title,text,date:new Date().toLocaleDateString()});save()}
 function addEvent(){if(!eventName.value.trim())return alert('Добавь название');db.events.push({title:eventName.value,date:eventDate.value,text:eventText.value});eventName.value='';eventDate.value='';eventText.value='';save()}
 function addVote(){let q=voteQuestion.value.trim(),opts=voteOptions.value.split(',').map(x=>x.trim()).filter(Boolean);if(!q||opts.length<2)return alert('Нужен вопрос и минимум два варианта');db.votes.push({q,opts,votes:opts.map(()=>0)});voteQuestion.value='';voteOptions.value='';save()}
 function addTask(){if(!taskName.value.trim())return;db.tasks.push({title:taskName.value,done:false});taskName.value='';save()}
 function addModeration(){let user=modUser.value.trim(),reason=modReason.value.trim();if(!user||!reason)return alert('Заполни участника и основание');db.moderation.unshift({user,type:modType.value,duration:modDuration.value,reason,date:new Date().toLocaleString()});modUser.value='';modReason.value='';modDuration.value='';save()}
 function del(kind,i){if(confirm('Удалить запись?')){db[kind].splice(i,1);save()}}
-function setStatus(i,status){db.applications[i].status=status;save()}
 function renderList(kind,id,fn){let el=document.getElementById(id);if(!db[kind].length){el.innerHTML='<div class="empty">Пока записей нет</div>';return}el.innerHTML=db[kind].map((x,i)=>fn(x,i)).join('')}
 function renderAll(){
-document.getElementById('statMembers').textContent=db.members.length;document.getElementById('statApps').textContent=db.applications.length;document.getElementById('statComplaints').textContent=db.complaints.length+db.appeals.length;document.getElementById('statIdeas').textContent=db.ideas.length;
+document.getElementById('statMembers').textContent=db.members.length;document.getElementById('statEvents').textContent=db.events.length;document.getElementById('statComplaints').textContent=db.complaints.length;document.getElementById('statIdeas').textContent=db.ideas.length;
 renderList('members','membersList',(x,i)=>`<div class="item"><h3>${esc(x.name)}</h3><span class="tag">${esc(x.role)}</span><span class="muted">${esc(x.date)}</span><button class="btn danger small" onclick="del('members',${i})">Удалить</button></div>`);
-['applications','complaints','appeals','ideas'].forEach(k=>renderList(k,k+'List',(x,i)=>`<div class="item"><h3>${esc(x.type)}</h3><b>${esc(x.name)}</b> <span class="tag">${esc(x.status)}</span><p>${esc(x.desc)}</p><small class="muted">${esc(x.date)}</small>${k==='applications'?`<div class="actions"><button class="btn small" onclick="setStatus(${i},'Одобрена')">Одобрить</button><button class="btn secondary small" onclick="setStatus(${i},'Отклонена')">Отклонить</button></div>`:''}<div class="actions"><button class="btn danger small" onclick="del('${k}',${i})">Удалить</button></div></div>`));
+['complaints','ideas'].forEach(k=>renderList(k,k+'List',(x,i)=>`<div class="item"><h3>${esc(x.type)}</h3><b>${esc(x.name)}</b> <span class="tag">${esc(x.status)}</span><p>${esc(x.desc)}</p><small class="muted">${esc(x.date)}</small><div class="actions"><button class="btn danger small" onclick="del('${k}',${i})">Удалить</button></div></div>`));
 renderList('news','newsList',(x,i)=>`<div class="item"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><small class="muted">${esc(x.date)}</small><button class="btn danger small" onclick="del('news',${i})">Удалить</button></div>`);
 renderList('events','eventsList',(x,i)=>`<div class="item"><h3>${esc(x.title)}</h3><span class="tag">${esc(x.date)}</span><p>${esc(x.text)}</p><button class="btn danger small" onclick="del('events',${i})">Удалить</button></div>`);
 renderList('votes','votesList',(x,i)=>`<div class="item"><h3>${esc(x.q)}</h3>${x.opts.map((o,j)=>`<div class="actions"><span>${esc(o)} — ${x.votes[j]} голосов</span><button class="btn secondary small" onclick="vote(${i},${j})">Голосовать</button></div>`).join('')}<button class="btn danger small" onclick="del('votes',${i})">Удалить</button></div>`);
@@ -108,7 +155,7 @@ function vote(i,j){db.votes[i].votes[j]++;save()}function toggleTask(i){db.tasks
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='spliffyx-community-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function saveConfig(){localStorage.setItem('scu_url',sbUrl.value);localStorage.setItem('scu_key',sbKey.value);alert('Настройки сохранены в этом браузере. Реальное подключение ещё нужно настроить в коде и Supabase.')}
 function clearData(){if(!confirm('Точно очистить все демо-данные?'))return;keys.forEach(k=>{db[k]=[];localStorage.removeItem('scu_'+k)});save()}
-const rules=[['Уважение','Запрещены оскорбления, травля, провокации и унижение участников.'],['Порядок','Не засоряй чаты флудом, спамом и бессмысленными сообщениями.'],['Конфиденциальность','Не публикуй личные данные участников без их разрешения.'],['Решения администрации','Спорные ситуации решаются через обращение, а не публичный конфликт.'],['Жалобы','Указывай факты и доказательства; заведомо ложные обращения недопустимы.'],['Наказания','Предупреждение, варн, мут или бан применяются с учётом тяжести и повторности нарушения.'],['Апелляции','Участник может попросить пересмотр решения в установленном порядке.'],['Должности','Полномочия выдаются администрацией и не могут использоваться в личных целях.'],['Заявки','Заполняй анкету честно, полно и уважительно.'],['Изменения правил','Администрация публикует обновления и дату их вступления в силу.'],['Заполнение обращений','Пиши по существу, указывай проверяемые сведения и перечитывай форму перед отправкой.'],['Рассмотрение','Статус обращения может меняться: ожидает, на проверке, требует исправления, одобрено, отклонено или закрыто.'],['Возврат на исправление','Если данных недостаточно, администрация может вернуть обращение с пояснением, что именно нужно дополнить.']];
+const rules=[['Уважение','Запрещены оскорбления, травля, провокации и унижение участников.'],['Порядок','Не засоряй чаты флудом, спамом и бессмысленными сообщениями.'],['Конфиденциальность','Не публикуй личные данные участников без их разрешения.'],['Решения администрации','Спорные ситуации решаются через обращение, а не публичный конфликт.'],['Жалобы','Указывай факты и доказательства; заведомо ложные обращения недопустимы.'],['Наказания','Предупреждение, варн, мут или бан применяются с учётом тяжести и повторности нарушения.'],['Апелляции','Участник может попросить пересмотр решения в установленном порядке.'],['Должности','Полномочия выдаются администрацией и не могут использоваться в личных целях.'],['Анкеты','Изучай требования, отвечай честно и полно; раздел содержит правила, а не форму отправки.'],['Изменения правил','Администрация публикует обновления и дату их вступления в силу.'],['Заполнение обращений','Пиши по существу, указывай проверяемые сведения и перечитывай текст перед подачей.'],['Рассмотрение','Статус обращения может меняться: ожидает, на проверке, требует исправления, одобрено, отклонено или закрыто.'],['Возврат на исправление','Если данных недостаточно, администрация может вернуть обращение с пояснением, что именно нужно дополнить.']];
 document.getElementById('rulesList').innerHTML=rules.map((r,i)=>`<div class="item"><h3>${i+1}. ${r[0]}</h3><p>${r[1]}</p></div>`).join('');
 if(localStorage.getItem('scu_url'))sbUrl.value=localStorage.getItem('scu_url');if(localStorage.getItem('scu_key'))sbKey.value=localStorage.getItem('scu_key');
 renderAll();
